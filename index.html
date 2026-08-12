@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Code Thesis | Web Developer Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #111a33;
+      --surface-soft: #18203f;
+      --text: #f5f7ff;
+      --muted: #b0b9d4;
+      --accent: #6c7cff;
+      --accent-soft: rgba(108, 124, 255, 0.18);
+      --border: rgba(255,255,255,0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at top left, rgba(108, 124, 255, 0.18), transparent 35%),
+                  radial-gradient(circle at bottom right, rgba(0, 255, 192, 0.12), transparent 25%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 2rem 1.5rem 1rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a:first-child {
+      margin-left: 0;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding: 2rem 0;
+    }
+
+    .hero-content {
+      max-width: 640px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.75rem, 5vw, 4rem);
+      line-height: 0.96;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .button,
+    .button-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.95rem 1.6rem;
+      border-radius: 999px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .button {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 14px 40px rgba(108, 124, 255, 0.18);
+    }
+
+    .button-secondary {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+    }
+
+    .button:hover,
+    .button-secondary:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      padding: 1.35rem;
+      border-radius: 24px;
+      min-width: 0;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.45rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .section {
+      padding: 3rem 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section + .section {
+      margin-top: 1.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    .cards {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 1.75rem;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.12);
+    }
+
+    .card h3 {
+      margin-bottom: 0.85rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      padding: 0.55rem 0.9rem;
+      background: rgba(108, 124, 255, 0.1);
+      color: #dce1ff;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      overflow: hidden;
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .project-body {
+      padding: 1.5rem;
+    }
+
+    .project-body h3 {
+      margin-bottom: 0.65rem;
+    }
+
+    .project-links {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.55rem 0.9rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      padding: 2rem 1.5rem 3rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .contact-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 2rem;
+    }
+
+    .contact-card h3 {
+      margin-bottom: 1rem;
+    }
+
+    .contact-details {
+      display: grid;
+      gap: 0.85rem;
+      color: var(--muted);
+    }
+
+    .contact-details a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .capsule {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.7rem 0.95rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      margin-top: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+      }
+
+      .hero-image {
+        position: relative;
+        min-height: 420px;
+      }
+
+      .hero-image::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 32px;
+        background: linear-gradient(180deg, rgba(108,124,255,0.18), transparent 70%);
+      }
+
+      .hero-image-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 32px;
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,0.08);
+      }
+
+      .hero-image-inner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .hero-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .section {
+        padding: 4rem 1.5rem;
+      }
+      .hero {
+        gap: 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="logo">Studio Code Thesis</div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+
+    <section class="hero">
+      <div class="hero-content">
+        <p class="capsule">Web Developer | Capstone Website Specialist</p>
+        <h1>Hi, I’m Studio Code Thesis — I build polished portfolio and capstone websites that impress.</h1>
+        <p>From responsive landing pages to capstone project showcases, I create websites with clean visuals, smooth performance, and presentation-ready polish.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="button">See Capstone Projects</a>
+          <a href="#contact" class="button-secondary">Get in Touch</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-card">
+            <strong>5+</strong>
+            <span>Web projects completed</span>
+          </div>
+          <div class="stat-card">
+            <strong>HTML, CSS, JS</strong>
+            <span>Core development toolkit</span>
+          </div>
+          <div class="stat-card">
+            <strong>Responsive</strong>
+            <span>Mobile-first layouts & accessibility</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <div class="hero-image-inner">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80" alt="Developer workspace and code overview">
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <section id="about" class="section">
+    <div class="section-header">
+      <div>
+        <h2>About Me</h2>
+        <p>I’m a Cebu-based website developer helping students and small teams launch polished portfolio and capstone web projects. I focus on clean design, responsive layouts, and presentation-ready results.</p>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>What I do</h3>
+        <p>I craft websites that work beautifully across devices, incorporating responsive layouts, simple animations, and polished interactions.</p>
+        <div class="tag-list">
+          <span class="tag">Web Design</span>
+          <span class="tag">UI/UX</span>
+          <span class="tag">Performance</span>
+          <span class="tag">Responsive</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Capstone focus</h3>
+        <p>I build capstone projects that are presentation-ready, clearly highlight your skills, and include real user interactions or polished showcase content.</p>
+        <div class="tag-list">
+          <span class="tag">Project Showcase</span>
+          <span class="tag">Portfolio Site</span>
+          <span class="tag">Feature Demo</span>
+          <span class="tag">Accessibility</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="section">
+    <div class="section-header">
+      <div>
+        <h2>Skills</h2>
+        <p>Core web technologies and tools I use to build effective portfolio websites and capstone projects.</p>
+      </div>
+    </div>
+
+    <div class="project-grid">
+      <div class="card">
+        <h3>Frontend Development</h3>
+        <p>HTML5, CSS3, JavaScript, responsive layouts, semantic markup, and modern browser compatibility.</p>
+      </div>
+      <div class="card">
+        <h3>Design & UX</h3>
+        <p>Clean visuals, typography, color systems, user journeys, performance-first design, and accessible interfaces.</p>
+      </div>
+      <div class="card">
+        <h3>Project Workflow</h3>
+        <p>Requirement definition, capstone planning, iterative development, and preparing polished demos for presentations.</p>
+      </div>
+      <div class="card">
+        <h3>Tools</h3>
+        <p>VS Code, Git, responsive testing, browser dev tools, image optimization, and web hosting practices.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="section-header">
+      <div>
+        <h2>Featured Capstone Projects</h2>
+        <p>Examples of websites and capstone work that demonstrate strong visuals, clear user flows, and practical web features.</p>
+      </div>
+    </div>
+
+    <div class="project-grid">
+      <article class="project-card">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80" alt="Capstone learning platform screenshot">
+        <div class="project-body">
+          <h3>Capstone Project: EduConnect</h3>
+          <p>Developed a responsive capstone website for an education startup with an interactive course catalog, student testimonials, and mentor signup flows.</p>
+          <div class="project-links">
+            <span class="pill">HTML</span>
+            <span class="pill">CSS</span>
+            <span class="pill">JavaScript</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" alt="Business landing page screenshot">
+        <div class="project-body">
+          <h3>Client Website: Startup Landing Page</h3>
+          <p>Created a polished landing page for a capstone client with smooth scrolling, vibrant call-to-action sections, and mobile-first design.</p>
+          <div class="project-links">
+            <span class="pill">Responsive</span>
+            <span class="pill">UX</span>
+            <span class="pill">Branding</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80" alt="Developer portfolio screenshot">
+        <div class="project-body">
+          <h3>Portfolio Website Build</h3>
+          <p>Delivered a capstone-ready personal portfolio website with an about section, skills showcase, and contact CTA for recruiters or collaborators.</p>
+          <div class="project-links">
+            <span class="pill">Portfolio</span>
+            <span class="pill">Presentation</span>
+            <span class="pill">Web Design</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="contact-card">
+      <h3>Work With Me</h3>
+      <p>Ready to launch a portfolio or capstone website that stands out? Let's connect and turn your idea into a live web presentation.</p>
+      <div class="contact-details">
+        <div>Email: <a href="mailto:studiocodethesis@gmail.com">studiocodethesis@gmail.com</a></div>
+        <div>Phone: <a href="tel:09944334615">09944334615</a></div>
+        <div>Location: <span>Cebu</span></div>
+      </div>
+    </div>
+    <div>
+      <p>Website Developer Portfolio • Capstone Project Showcase</p>
+      <p style="color: var(--muted); font-size: 0.95rem;">Built with clean HTML, modern CSS, and a strong portfolio mindset.</p>
+    </div>
+  </footer>
+</body>
+</html>
